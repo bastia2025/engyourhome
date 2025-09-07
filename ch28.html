@@ -1,0 +1,884 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG Question-Solving Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary-correct: #27AE60;
+            --secondary-incorrect: #E74C3C;
+            --background: #F7F9FC;
+            --text-dark: #333;
+            --text-light: #555;
+            --highlight: #F1C40F;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .lesson-title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .article-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .audio-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .english-article {
+            color: var(--text-dark);
+        }
+
+        .translation-article {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .grammar-section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .grammar-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .grammar-content {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .question-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .progress-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-audio-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .question-audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+        }
+
+        .option input[type="radio"] {
+            margin: 0;
+        }
+
+        .option input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .completion-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .grammar-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .submit-btn, .next-btn, .home-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 30px auto 0;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover, .next-btn:hover, .home-btn:hover {
+            background: #3a7bc8;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .correct {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--secondary-correct);
+            border: 1px solid var(--secondary-correct);
+        }
+
+        .incorrect {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--secondary-incorrect);
+            border: 1px solid var(--secondary-incorrect);
+        }
+
+        .completion-screen {
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .completion-title {
+            font-size: 24px;
+            color: var(--secondary-correct);
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* Highlight styles for correct and incorrect answers */
+        .option.correct-answer {
+            background: rgba(39, 174, 96, 0.2);
+            border: 2px solid var(--secondary-correct);
+            color: var(--secondary-correct);
+            font-weight: 500;
+        }
+
+        .option.incorrect-answer {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid var(--secondary-incorrect);
+            color: var(--secondary-incorrect);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .article-section {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .submit-btn, .next-btn, .home-btn {
+                max-width: 100%;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">ENG Platform</div>
+            <div class="lesson-title">Reading Comprehension Exercise</div>
+        </header>
+
+        <section class="article-section">
+            <div class="article-column">
+                <div class="article-header">
+                    <h2 class="article-title">English Article</h2>
+                    <button class="audio-btn" id="article-audio-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <div class="article-content english-article" id="english-article">
+                    Asmaa <strong>always</strong> wakes up at 7 o’clock. She <strong>usually</strong> eats breakfast with her family. She <strong>often</strong> goes to school on foot, but she <strong>sometimes</strong> takes the bus.
+
+                    In the afternoon, she <strong>usually</strong> does her homework. She <strong>never</strong> plays computer games before finishing her work. In the evening, Asmaa <strong>often</strong> reads a book or watches TV.
+
+                    She <strong>always</strong> brushes her teeth before bed.
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-header">
+                    <h2 class="article-title">Translation</h2>
+                </div>
+                <div class="article-content translation-article" id="translation-article">
+                    أسماء <strong>دائمًا</strong> تستيقظ في السابعة. هي <strong>عادةً</strong> تتناول الإفطار مع أسرتها. هي <strong>غالبًا</strong> تذهب للمدرسة مشيًا على الأقدام، لكنها <strong>أحيانًا</strong> تركب الحافلة.
+
+                    بعد الظهر، هي <strong>عادةً</strong> تؤدي واجبها. هي <strong>أبدًا</strong> لا تلعب ألعاب الكمبيوتر قبل أن تنهي واجبها. في المساء، أسماء <strong>غالبًا</strong> تقرأ كتابًا أو تشاهد التلفاز.
+
+                    هي <strong>دائمًا</strong> تنظف أسنانها قبل النوم.
+                </div>
+            </div>
+        </section>
+
+        <section class="grammar-section">
+            <h3 class="grammar-title">Grammar: Adverbs of Frequency</h3>
+            <div class="grammar-content">
+                <p><strong>Always</strong> = دائمًا (100%)<br><strong>Usually</strong> = عادةً (75–80%)<br><strong>Often</strong> = غالبًا (50–60%)<br><strong>Sometimes</strong> = أحيانًا (30–40%)<br><strong>Never</strong> = أبدًا (0%)</p>
+                
+                <p>🔹 المكان: يأتي ظرف التكرار غالبًا <strong>قبل الفعل الرئيسي</strong>، و<strong>بعد فعل to be</strong>.<br>👉 She <strong>always plays</strong> football.<br>👉 She <strong>is usually</strong> happy.</p>
+            </div>
+        </section>
+
+        <section class="question-section" id="question-section">
+            <div class="progress-indicator" id="progress-indicator">Question 1/20</div>
+            <div class="question-container fade-in" id="question-container">
+                <div class="question-text">
+                    What time does Asmaa always wake up?
+                    <button class="question-audio-btn" onclick="speakText('What time does Asmaa always wake up?')">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <div class="options-container">
+                    <label class="option">
+                        <input type="radio" name="answer" value="0">
+                        <span>a) At 6 o’clock</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="1">
+                        <span>b) At 7 o’clock</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="2">
+                        <span>c) At 8 o’clock</span>
+                    </label>
+                </div>
+                <button class="submit-btn" id="action-btn">Submit Answer</button>
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </section>
+
+        <div class="completion-screen" id="completion-screen">
+            <h2 class="completion-title">Congratulations!</h2>
+            <p class="score-display" id="final-score">You've completed the lesson.</p>
+            <button class="home-btn" id="home-btn">Return to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Question data
+        const questions = [
+            {
+                type: 'mcq',
+                text: 'What time does Asmaa always wake up?',
+                audio: 'What time does Asmaa always wake up?',
+                options: [
+                    'At 6 o’clock',
+                    'At 7 o’clock',
+                    'At 8 o’clock'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "Asmaa always wakes up at 7 o’clock."'
+            },
+            {
+                type: 'mcq',
+                text: 'Who does she usually eat breakfast with?',
+                audio: 'Who does she usually eat breakfast with?',
+                options: [
+                    'Her friends',
+                    'Her family',
+                    'Her teacher'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "She usually eats breakfast with her family."'
+            },
+            {
+                type: 'mcq',
+                text: 'How does Asmaa often go to school?',
+                audio: 'How does Asmaa often go to school?',
+                options: [
+                    'By bus',
+                    'On foot',
+                    'By car'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "She often goes to school on foot."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she sometimes take to school?',
+                audio: 'What does she sometimes take to school?',
+                options: [
+                    'The train',
+                    'The car',
+                    'The bus'
+                ],
+                correctAnswer: 2,
+                explanation: 'The text states: "She often goes to school on foot, but she sometimes takes the bus."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does Asmaa usually do in the afternoon?',
+                audio: 'What does Asmaa usually do in the afternoon?',
+                options: [
+                    'Homework',
+                    'Sports',
+                    'Sleep'
+                ],
+                correctAnswer: 0,
+                explanation: 'The text states: "In the afternoon, she usually does her homework."'
+            },
+            {
+                type: 'mcq',
+                text: 'Does she ever play computer games before homework?',
+                audio: 'Does she ever play computer games before homework?',
+                options: [
+                    'Yes, she does',
+                    'No, she never does',
+                    'Sometimes'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "She never plays computer games before finishing her work."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she often do in the evening?',
+                audio: 'What does she often do in the evening?',
+                options: [
+                    'Reads a book or watches TV',
+                    'Plays football',
+                    'Goes shopping'
+                ],
+                correctAnswer: 0,
+                explanation: 'The text states: "In the evening, Asmaa often reads a book or watches TV."'
+            },
+            {
+                type: 'mcq',
+                text: 'When does she always brush her teeth?',
+                audio: 'When does she always brush her teeth?',
+                options: [
+                    'In the morning',
+                    'After lunch',
+                    'Before bed'
+                ],
+                correctAnswer: 2,
+                explanation: 'The text states: "She always brushes her teeth before bed."'
+            },
+            {
+                type: 'mcq',
+                text: 'Which word shows 100% repetition?',
+                audio: 'Which word shows 100% repetition?',
+                options: [
+                    'Sometimes',
+                    'Always',
+                    'Never'
+                ],
+                correctAnswer: 1,
+                explanation: '"Always" means 100% frequency.'
+            },
+            {
+                type: 'mcq',
+                text: 'Which word means 0%?',
+                audio: 'Which word means 0%?',
+                options: [
+                    'Often',
+                    'Never',
+                    'Usually'
+                ],
+                correctAnswer: 1,
+                explanation: '"Never" means 0% frequency.'
+            },
+            {
+                type: 'mcq',
+                text: 'She _____ wakes up at 7 o’clock.',
+                audio: 'She always wakes up at 7 o’clock.',
+                options: [
+                    'always',
+                    'never',
+                    'sometimes'
+                ],
+                correctAnswer: 0,
+                explanation: '"Always" indicates 100% frequency, which matches the text.'
+            },
+            {
+                type: 'mcq',
+                text: 'They _____ go to school on foot, but sometimes take the bus.',
+                audio: 'They often go to school on foot, but sometimes take the bus.',
+                options: [
+                    'never',
+                    'often',
+                    'always'
+                ],
+                correctAnswer: 1,
+                explanation: '"Often" means frequently (50-60%), which matches the text.'
+            },
+            {
+                type: 'mcq',
+                text: 'Asmaa _____ eats breakfast with her family.',
+                audio: 'Asmaa usually eats breakfast with her family.',
+                options: [
+                    'usually',
+                    'never',
+                    'sometimes'
+                ],
+                correctAnswer: 0,
+                explanation: '"Usually" means typically (75-80%), which matches the text.'
+            },
+            {
+                type: 'mcq',
+                text: 'She _____ plays computer games before homework.',
+                audio: 'She never plays computer games before homework.',
+                options: [
+                    'never',
+                    'often',
+                    'always'
+                ],
+                correctAnswer: 0,
+                explanation: '"Never" means 0%, which matches the text.'
+            },
+            {
+                type: 'mcq',
+                text: 'In the evening, she _____ reads a book or watches TV.',
+                audio: 'In the evening, she often reads a book or watches TV.',
+                options: [
+                    'sometimes',
+                    'often',
+                    'never'
+                ],
+                correctAnswer: 1,
+                explanation: '"Often" means frequently (50-60%), which matches the text.'
+            },
+            {
+                type: 'completion',
+                text: 'Asmaa _____ wakes up at 7 o’clock.',
+                audio: 'Asmaa always wakes up at 7 o’clock.',
+                correctAnswer: 'always',
+                explanation: 'The text states: "Asmaa always wakes up at 7 o’clock."'
+            },
+            {
+                type: 'completion',
+                text: 'She _____ eats breakfast with her family.',
+                audio: 'She usually eats breakfast with her family.',
+                correctAnswer: 'usually',
+                explanation: 'The text states: "She usually eats breakfast with her family."'
+            },
+            {
+                type: 'completion',
+                text: 'She _____ goes to school on foot.',
+                audio: 'She often goes to school on foot.',
+                correctAnswer: 'often',
+                explanation: 'The text states: "She often goes to school on foot."'
+            },
+            {
+                type: 'completion',
+                text: 'She _____ takes the bus to school.',
+                audio: 'She sometimes takes the bus to school.',
+                correctAnswer: 'sometimes',
+                explanation: 'The text states: "She often goes to school on foot, but she sometimes takes the bus."'
+            },
+            {
+                type: 'completion',
+                text: 'She _____ brushes her teeth before bed.',
+                audio: 'She always brushes her teeth before bed.',
+                correctAnswer: 'always',
+                explanation: 'The text states: "She always brushes her teeth before bed."'
+            }
+        ];
+
+        // State variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let actionButton = null;
+
+        // DOM elements
+        const questionSection = document.getElementById('question-section');
+        const completionScreen = document.getElementById('completion-screen');
+        const questionContainer = document.getElementById('question-container');
+        const progressIndicator = document.getElementById('progress-indicator');
+        const homeBtn = document.getElementById('home-btn');
+        const articleAudioBtn = document.getElementById('article-audio-btn');
+
+        // Initialize the first question
+        displayQuestion();
+
+        // Event listeners
+        homeBtn.addEventListener('click', returnToHome);
+        articleAudioBtn.addEventListener('click', () => {
+            speakText(document.getElementById('english-article').textContent);
+        });
+
+        // Function to display current question
+        function displayQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Update progress indicator
+            progressIndicator.textContent = `Question ${currentQuestionIndex + 1}/20`;
+            
+            // Clear previous question content
+            questionContainer.innerHTML = '';
+            
+            // Add question text with audio button
+            const questionTextDiv = document.createElement('div');
+            questionTextDiv.className = 'question-text';
+            questionTextDiv.innerHTML = `
+                ${question.text}
+                <button class="question-audio-btn" onclick="speakText('${question.audio.replace(/'/g, "\\'").replace(/"/g, '\\"')}')">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            `;
+            questionContainer.appendChild(questionTextDiv);
+            
+            // Add answer options based on question type
+            if (question.type === 'mcq') {
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container';
+                
+                question.options.forEach((option, index) => {
+                    const optionLabel = document.createElement('label');
+                    optionLabel.className = 'option';
+                    
+                    optionLabel.innerHTML = `
+                        <input type="radio" name="answer" value="${index}">
+                        <span>${option}</span>
+                    `;
+                    
+                    optionsContainer.appendChild(optionLabel);
+                });
+                
+                questionContainer.appendChild(optionsContainer);
+            } else if (question.type === 'completion') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'completion-input';
+                input.placeholder = 'Type your answer here...';
+                input.id = 'completion-input';
+                questionContainer.appendChild(input);
+            }
+            
+            // Add submit button
+            const submitButton = document.createElement('button');
+            submitButton.className = 'submit-btn';
+            submitButton.id = 'action-btn';
+            submitButton.textContent = 'Submit Answer';
+            questionContainer.appendChild(submitButton);
+            
+            // Add feedback div
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+            feedbackDiv.id = 'feedback';
+            questionContainer.appendChild(feedbackDiv);
+            
+            // Add event listener to action button
+            actionButton = document.getElementById('action-btn');
+            actionButton.addEventListener('click', handleAction);
+            
+            // Reset state
+            answered = false;
+            feedback.style.display = 'none';
+            
+            // Add fade-in animation
+            questionContainer.classList.add('fade-in');
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                questionContainer.classList.remove('fade-in');
+            }, 500);
+        }
+
+        // Function to handle button actions (Submit or Next)
+        function handleAction() {
+            if (!answered) {
+                handleSubmit();
+            } else {
+                goToNextQuestion();
+            }
+        }
+
+        // Function to handle answer submission
+        function handleSubmit() {
+            const question = questions[currentQuestionIndex];
+            let userAnswer = null;
+            let isCorrect = false;
+            
+            if (question.type === 'mcq') {
+                const selectedOption = document.querySelector('input[name="answer"]:checked');
+                if (!selectedOption) {
+                    alert('Please select an answer.');
+                    return;
+                }
+                userAnswer = parseInt(selectedOption.value);
+                isCorrect = userAnswer === question.correctAnswer;
+                
+                // Highlight the selected answer
+                const allOptions = document.querySelectorAll('.option');
+                allOptions.forEach((opt, index) => {
+                    if (index === userAnswer) {
+                        if (isCorrect) {
+                            opt.classList.add('correct-answer');
+                        } else {
+                            opt.classList.add('incorrect-answer');
+                        }
+                    }
+                    // Always highlight the correct answer
+                    if (index === question.correctAnswer) {
+                        opt.classList.add('correct-answer');
+                    }
+                });
+            } else if (question.type === 'completion') {
+                const input = document.getElementById('completion-input');
+                if (!input.value.trim()) {
+                    alert('Please enter an answer.');
+                    return;
+                }
+                userAnswer = input.value.trim().toLowerCase();
+                isCorrect = userAnswer === question.correctAnswer.toLowerCase();
+                
+                // Show correct answer if user was wrong
+                if (!isCorrect) {
+                    const correctAnswerDisplay = document.createElement('div');
+                    correctAnswerDisplay.className = 'option correct-answer';
+                    correctAnswerDisplay.innerHTML = `<strong>Correct Answer:</strong> ${question.correctAnswer}`;
+                    document.querySelector('.options-container')?.appendChild(correctAnswerDisplay) || 
+                    questionContainer.insertBefore(correctAnswerDisplay, document.getElementById('action-btn'));
+                } else {
+                    const correctAnswerDisplay = document.createElement('div');
+                    correctAnswerDisplay.className = 'option correct-answer';
+                    correctAnswerDisplay.innerHTML = `<strong>Your Answer:</strong> ${userAnswer}`;
+                    document.querySelector('.options-container')?.appendChild(correctAnswerDisplay) || 
+                    questionContainer.insertBefore(correctAnswerDisplay, document.getElementById('action-btn'));
+                }
+            }
+            
+            // Display feedback
+            const feedback = document.getElementById('feedback');
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `Correct! ${question.explanation}`;
+                score++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                if (question.type === 'mcq') {
+                    const correctOption = question.options[question.correctAnswer];
+                    feedback.textContent = `Incorrect. The correct answer is: ${correctOption}. ${question.explanation}`;
+                } else {
+                    feedback.textContent = `Incorrect. The correct answer is: "${question.correctAnswer}". ${question.explanation}`;
+                }
+            }
+            
+            // Change button to Next
+            actionButton.textContent = 'Next Question';
+            answered = true;
+        }
+
+        // Function to go to next question
+        function goToNextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                displayQuestion();
+            } else {
+                // Show completion screen
+                questionSection.style.display = 'none';
+                completionScreen.style.display = 'block';
+                document.getElementById('final-score').textContent = `You got ${score}/20 correct!`;
+            }
+        }
+
+        // Function to return to home
+        function returnToHome() {
+            // In a real application, this would redirect to the home page
+            alert('Redirecting to Home Page...');
+            // window.location.href = '/home';
+            
+            // For demo purposes, reset the quiz
+            resetQuiz();
+        }
+
+        // Function to reset the quiz
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            questionSection.style.display = 'block';
+            completionScreen.style.display = 'none';
+            displayQuestion();
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                
+                // Speak
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Text-to-speech is not supported in your browser.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG Lessons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #F1C40F;
+            --background: #F7F9FC;
+            --text-dark: #333;
+            --text-light: #555;
+            --white: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .header-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .lessons-grid {
+            display: grid;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Responsive grid */
+        @media (max-width: 767px) {
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .lessons-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .lessons-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .lesson-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .lesson-icon {
+            font-size: 48px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .lesson-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .lesson-description {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .start-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .start-btn:hover {
+            background: #3a7bc8;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        /* Accessibility */
+        .lesson-card:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .start-btn:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lesson-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .lesson-card:nth-child(1) { animation-delay: 0.1s; }
+        .lesson-card:nth-child(2) { animation-delay: 0.2s; }
+        .lesson-card:nth-child(3) { animation-delay: 0.3s; }
+        .lesson-card:nth-child(4) { animation-delay: 0.4s; }
+        .lesson-card:nth-child(5) { animation-delay: 0.5s; }
+        .lesson-card:nth-child(6) { animation-delay: 0.6s; }
+        .lesson-card:nth-child(7) { animation-delay: 0.7s; }
+        .lesson-card:nth-child(8) { animation-delay: 0.8s; }
+        .lesson-card:nth-child(9) { animation-delay: 0.9s; }
+        .lesson-card:nth-child(10) { animation-delay: 1.0s; }
+        .lesson-card:nth-child(11) { animation-delay: 1.1s; }
+        .lesson-card:nth-child(12) { animation-delay: 1.2s; }
+        .lesson-card:nth-child(13) { animation-delay: 1.3s; }
+        .lesson-card:nth-child(14) { animation-delay: 1.4s; }
+        .lesson-card:nth-child(15) { animation-delay: 1.5s; }
+        .lesson-card:nth-child(16) { animation-delay: 1.6s; }
+        .lesson-card:nth-child(17) { animation-delay: 1.7s; }
+        .lesson-card:nth-child(18) { animation-delay: 1.8s; }
+        .lesson-card:nth-child(19) { animation-delay: 1.9s; }
+        .lesson-card:nth-child(20) { animation-delay: 2.0s; }
+        .lesson-card:nth-child(21) { animation-delay: 2.1s; }
+        .lesson-card:nth-child(22) { animation-delay: 2.2s; }
+        .lesson-card:nth-child(23) { animation-delay: 2.3s; }
+        .lesson-card:nth-child(24) { animation-delay: 2.4s; }
+        .lesson-card:nth-child(25) { animation-delay: 2.5s; }
+        .lesson-card:nth-child(26) { animation-delay: 2.6s; }
+        .lesson-card:nth-child(27) { animation-delay: 2.7s; }
+        .lesson-card:nth-child(28) { animation-delay: 2.8s; }
+        .lesson-card:nth-child(29) { animation-delay: 2.9s; }
+        .lesson-card:nth-child(30) { animation-delay: 3.0s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="header-title">ENG Lessons</h1>
+            <p class="header-subtitle">Explore 30 interactive English lessons designed to make learning fun and effective!</p>
+        </header>
+
+        <main class="lessons-grid">
+            <!-- Lesson 1 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/1'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 1</h2>
+                <p class="lesson-description">Dive into exciting English content and build your foundation!</p>
+                 <a href="ch1.html" class="start-btn" role="button" aria-label="start lesson 1"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/2'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 2</h2>
+                <p class="lesson-description">Expand your vocabulary with everyday words and phrases!</p>
+                <a href="ch2.html" class="start-btn" role="button" aria-label="start lesson 2"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 3 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/3'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 3</h2>
+                <p class="lesson-description">Master basic grammar rules to construct perfect sentences!</p>
+              <a href="ch3.html" class="start-btn" role="button" aria-label="start lesson 3"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 4 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/4'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 4</h2>
+                <p class="lesson-description">Practice pronunciation with fun and engaging exercises!</p>
+                <a href="ch4.html" class="start-btn" role="button" aria-label="start lesson 4"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 5 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/5'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 5</h2>
+                <p class="lesson-description">Learn to ask and answer questions like a native speaker!</p>
+                <a href="ch5.html" class="start-btn" role="button" aria-label="start lesson 5"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 6 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/6'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 6</h2>
+                <p class="lesson-description">Discover the world of adjectives to describe everything!</p>
+                 <a href="ch6.html" class="start-btn" role="button" aria-label="start lesson 6"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 7 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/7'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 7</h2>
+                <p class="lesson-description">Build your reading comprehension skills with short stories!</p>
+            <a href="ch7.html" class="start-btn" role="button" aria-label="start lesson 7"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 8 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/8'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 8</h2>
+                <p class="lesson-description">Improve your listening skills with authentic conversations!</p>
+             <a href="ch8.html" class="start-btn" role="button" aria-label="start lesson 8"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 9 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/9'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 9</h2>
+                <p class="lesson-description">Learn to tell time and talk about your daily routine!</p>
+            <a href="ch9.html" class="start-btn" role="button" aria-label="start lesson 9"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 10 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/10'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 10</h2>
+                <p class="lesson-description">Practice talking about your family and relationships!</p>
+            <a href="ch10.html" class="start-btn" role="button" aria-label="start lesson 10"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 11 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/11'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 11</h2>
+                <p class="lesson-description">Learn to describe places and give directions clearly!</p>
+    <a href="ch11.html" class="start-btn" role="button" aria-label="start lesson 11"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 12 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/12'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 12</h2>
+                <p class="lesson-description">Master the art of making requests and offers politely!</p>
+               <a href="ch12.html" class="start-btn" role="button" aria-label="start lesson 12"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 13 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/13'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 13</h2>
+                <p class="lesson-description">Talk about your hobbies and interests with confidence!</p>
+             <a href="ch13.html" class="start-btn" role="button" aria-label="start lesson 13"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 14 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/14'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 14</h2>
+                <p class="lesson-description">Learn to describe food and order at restaurants!</p>
+             <a href="ch14.html" class="start-btn" role="button" aria-label="start lesson 14"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 15 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/15'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 15</h2>
+                <p class="lesson-description">Practice talking about weather and seasons naturally!</p>
+              <a href="ch15.html" class="start-btn" role="button" aria-label="start lesson 15"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 16 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/16'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 16</h2>
+                <p class="lesson-description">Learn to make comparisons and express preferences!</p>
+        <a href="ch16.html" class="start-btn" role="button" aria-label="start lesson 16"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 17 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/17'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 17</h2>
+                <p class="lesson-description">Master future plans and intentions with "going to"!</p>
+        <a href="ch17.html" class="start-btn" role="button" aria-label="start lesson 17"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 18 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/18'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 18</h2>
+                <p class="lesson-description">Learn to use past simple tense for regular verbs!</p>
+         <a href="ch18.html" class="start-btn" role="button" aria-label="start lesson 18"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 19 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/19'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 19</h2>
+                <p class="lesson-description">Practice using "there is/there are" for descriptions!</p>
+            <a href="ch19.html" class="start-btn" role="button" aria-label="start lesson 19"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 20 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/20'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 20</h2>
+                <p class="lesson-description">Learn to use prepositions of place accurately!</p>
+        <a href="ch20.html" class="start-btn" role="button" aria-label="start lesson 20"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 21 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/21'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 21</h2>
+                <p class="lesson-description">Master the present continuous tense for current actions!</p>
+        <a href="ch21.html" class="start-btn" role="button" aria-label="start lesson 21"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 22 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/22'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 22</h2>
+                <p class="lesson-description">Learn to use "can/can't" for abilities and permissions!</p>
+                <a href="ch22.html" class="start-btn" role="button" aria-label="start lesson 22"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 23 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/23'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 23</h2>
+                <p class="lesson-description">Practice using "this/that/these/those" for objects!</p>
+                <a href="ch23.html" class="start-btn" role="button" aria-label="start lesson 23"> start lesson </a>  
+            </div>
+
+            <!-- Lesson 24 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/24'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 24</h2>
+                <p class="lesson-description">Learn to use possessive adjectives correctly!</p>
+                 <a href="ch24.html" class="start-btn" role="button" aria-label="start lesson 24"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 25 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/25'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 25</h2>
+                <p class="lesson-description">Master comparative and superlative adjectives!</p>
+              <a href="ch25.html" class="start-btn" role="button" aria-label="start lesson 25"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 26 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/26'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 26</h2>
+                <p class="lesson-description">Learn to use "like + ing" for hobbies and preferences!</p>
+                <a href="ch26.html" class="start-btn" role="button" aria-label="start lesson 26"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 27 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/27'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 27</h2>
+                <p class="lesson-description">Practice using conjunctions (and, but, because, so)!</p>
+                 <a href="ch27.html" class="start-btn" role="button" aria-label="start lesson 27"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 28 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/28'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 28</h2>
+                <p class="lesson-description">Learn to use adverbs of frequency in daily routines!</p>
+                <a href="ch28.html" class="start-btn" role="button" aria-label="start lesson 28"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 29 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/29'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 29</h2>
+                <p class="lesson-description">Master telling time and scheduling activities!</p>
+                <a href="ch29.html" class="start-btn" role="button" aria-label="start lesson 29"> start lesson </a> 
+            </div>
+
+            <!-- Lesson 30 -->
+            <div class="lesson-card" tabindex="0" onclick="window.location.href='/lesson/30'">
+                <div class="lesson-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h2 class="lesson-title">Lesson 30</h2>
+                <p class="lesson-description">Review all concepts and prepare for your final test!</p>
+                 <a href="ch30.html" class="start-btn" role="button" aria-label="start lesson 30"> start lesson </a> 
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by ENG | Making English Learning Simple & Beautiful</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add keyboard accessibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.lesson-card');
+            
+            cards.forEach(card => {
+                // Add keyboard support
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.location.href = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    }
+                });
+                
+                // Add focus styles
+                card.addEventListener('focus', function() {
+                    this.style.outline = '2px solid #4A90E2';
+                    this.style.outlineOffset = '2px';
+                });
+                
+                card.addEventListener('blur', function() {
+                    this.style.outline = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

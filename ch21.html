@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG Question-Solving Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary-correct: #27AE60;
+            --secondary-incorrect: #E74C3C;
+            --background: #F7F9FC;
+            --text-dark: #333;
+            --text-light: #555;
+            --highlight: #F1C40F;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .lesson-title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .article-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .audio-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .english-article {
+            color: var(--text-dark);
+        }
+
+        .translation-article {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .grammar-section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .grammar-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .grammar-content {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .question-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .progress-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-audio-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .question-audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+        }
+
+        .option input[type="radio"] {
+            margin: 0;
+        }
+
+        .option input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .completion-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .grammar-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .submit-btn, .next-btn, .home-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 30px auto 0;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover, .next-btn:hover, .home-btn:hover {
+            background: #3a7bc8;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .correct {
+            background: rgba(39, 174, 96, 0.1);
+            color: var(--secondary-correct);
+            border: 1px solid var(--secondary-correct);
+        }
+
+        .incorrect {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--secondary-incorrect);
+            border: 1px solid var(--secondary-incorrect);
+        }
+
+        .completion-screen {
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .completion-title {
+            font-size: 24px;
+            color: var(--secondary-correct);
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* Highlight styles for correct and incorrect answers */
+        .option.correct-answer {
+            background: rgba(39, 174, 96, 0.2);
+            border: 2px solid var(--secondary-correct);
+            color: var(--secondary-correct);
+            font-weight: 500;
+        }
+
+        .option.incorrect-answer {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid var(--secondary-incorrect);
+            color: var(--secondary-incorrect);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .article-section {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .submit-btn, .next-btn, .home-btn {
+                max-width: 100%;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">ENG Platform</div>
+            <div class="lesson-title">Reading Comprehension Exercise</div>
+        </header>
+
+        <section class="article-section">
+            <div class="article-column">
+                <div class="article-header">
+                    <h2 class="article-title">English Article</h2>
+                    <button class="audio-btn" id="article-audio-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <div class="article-content english-article" id="english-article">
+                    My name is Asmaa. I have a busy week. On <strong>Monday</strong>, I study English at school. On <strong>Tuesday</strong>, I have math lessons. On <strong>Wednesday</strong>, I play football with my friends. On <strong>Thursday</strong>, I help my mother at home. On <strong>Friday</strong>, I go to the park with my family. On <strong>Saturday</strong>, I review my lessons and prepare for the next week. On <strong>Sunday</strong>, I rest and read books.
+
+                    In <strong>January</strong>, the weather is cold, and I wear a jacket. In <strong>July</strong>, it is hot, and we go to the beach. I love <strong>spring</strong> because the flowers are beautiful, and I like <strong>winter</strong> because I drink hot chocolate.
+                </div>
+            </div>
+            <div class="article-column">
+                <div class="article-header">
+                    <h2 class="article-title">Translation</h2>
+                </div>
+                <div class="article-content translation-article" id="translation-article">
+                    اسمي أسماء. لدي أسبوع مشغول. في <strong>يوم الاثنين</strong> أدرس الإنجليزية في المدرسة. في <strong>يوم الثلاثاء</strong> عندي دروس رياضيات. في <strong>يوم الأربعاء</strong> ألعب كرة القدم مع أصدقائي. في <strong>يوم الخميس</strong> أساعد أمي في البيت. في <strong>يوم الجمعة</strong> أذهب إلى الحديقة مع عائلتي. في <strong>يوم السبت</strong> أراجع دروسي وأستعد للأسبوع الجديد. في <strong>يوم الأحد</strong> أرتاح وأقرأ الكتب.
+
+                    في <strong>يناير</strong> يكون الطقس باردًا وأرتدي سترة. في <strong>يوليو</strong> يكون الجو حارًا ونذهب إلى الشاطئ. أحب <strong>الربيع</strong> لأن الأزهار جميلة، وأحب <strong>الشتاء</strong> لأنني أشرب الشوكولاتة الساخنة.
+                </div>
+            </div>
+        </section>
+
+        <section class="grammar-section">
+            <h3 class="grammar-title">Grammar: Days / Months / Seasons</h3>
+            <div class="grammar-content">
+                <p><strong>أيام الأسبوع</strong>: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.</p>
+                <p><strong>الشهور</strong>: January, February, March … December.</p>
+                <p><strong>الفصول</strong>: spring, summer, autumn (fall), winter.</p>
+                <p>تبدأ الأيام والشهور دائمًا بحرف كبير (Capital letter).</p>
+                <p>نستخدم <strong>on</strong> مع أيام الأسبوع: (on Monday / on Friday).</p>
+                <p>نستخدم <strong>in</strong> مع الشهور والفصول: (in July / in winter).</p>
+            </div>
+        </section>
+
+        <section class="question-section" id="question-section">
+            <div class="progress-indicator" id="progress-indicator">Question 1/20</div>
+            <div class="question-container fade-in" id="question-container">
+                <div class="question-text">
+                    What does Asmaa do on Monday?
+                    <button class="question-audio-btn" onclick="speakText('What does Asmaa do on Monday?')">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <div class="options-container">
+                    <label class="option">
+                        <input type="radio" name="answer" value="0">
+                        <span>a) Studies English</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="1">
+                        <span>b) Plays football</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="2">
+                        <span>c) Goes shopping</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="answer" value="3">
+                        <span>d) Reviews lessons</span>
+                    </label>
+                </div>
+                <button class="submit-btn" id="action-btn">Submit Answer</button>
+                <div class="feedback" id="feedback"></div>
+            </div>
+        </section>
+
+        <div class="completion-screen" id="completion-screen">
+            <h2 class="completion-title">Congratulations!</h2>
+            <p class="score-display" id="final-score">You've completed the lesson.</p>
+            <button class="home-btn" id="home-btn">Return to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Question data
+        const questions = [
+            {
+                type: 'mcq',
+                text: 'What does Asmaa do on Monday?',
+                audio: 'What does Asmaa do on Monday?',
+                options: [
+                    'Studies English',
+                    'Plays football',
+                    'Goes shopping',
+                    'Reviews lessons'
+                ],
+                correctAnswer: 0,
+                explanation: 'The text states: "On Monday, I study English at school."'
+            },
+            {
+                type: 'mcq',
+                text: 'What lesson does she have on Tuesday?',
+                audio: 'What lesson does she have on Tuesday?',
+                options: [
+                    'English',
+                    'Science',
+                    'Math',
+                    'History'
+                ],
+                correctAnswer: 2,
+                explanation: 'The text states: "On Tuesday, I have math lessons."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she do on Wednesday?',
+                audio: 'What does she do on Wednesday?',
+                options: [
+                    'Reads books',
+                    'Plays football',
+                    'Helps her mother',
+                    'Reviews lessons'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "On Wednesday, I play football with my friends."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she do on Thursday?',
+                audio: 'What does she do on Thursday?',
+                options: [
+                    'Plays football',
+                    'Goes to the park',
+                    'Helps her mother',
+                    'Studies math'
+                ],
+                correctAnswer: 2,
+                explanation: 'The text states: "On Thursday, I help my mother at home."'
+            },
+            {
+                type: 'mcq',
+                text: 'Where does she go on Friday?',
+                audio: 'Where does she go on Friday?',
+                options: [
+                    'To school',
+                    'To the park',
+                    'To the market',
+                    'To the library'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "On Friday, I go to the park with my family."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she do on Saturday?',
+                audio: 'What does she do on Saturday?',
+                options: [
+                    'Reviews lessons',
+                    'Plays football',
+                    'Studies English',
+                    'Goes shopping'
+                ],
+                correctAnswer: 0,
+                explanation: 'The text states: "On Saturday, I review my lessons and prepare for the next week."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she do on Sunday?',
+                audio: 'What does she do on Sunday?',
+                options: [
+                    'Goes to school',
+                    'Rests and reads',
+                    'Plays football',
+                    'Helps her mother'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "On Sunday, I rest and read books."'
+            },
+            {
+                type: 'mcq',
+                text: 'What is the weather like in January?',
+                audio: 'What is the weather like in January?',
+                options: [
+                    'Hot',
+                    'Cold',
+                    'Warm',
+                    'Rainy'
+                ],
+                correctAnswer: 1,
+                explanation: 'The text states: "In January, the weather is cold, and I wear a jacket."'
+            },
+            {
+                type: 'mcq',
+                text: 'What does she do in July?',
+                audio: 'What does she do in July?',
+                options: [
+                    'Studies',
+                    'Goes to the park',
+                    'Goes to the beach',
+                    'Plays football'
+                ],
+                correctAnswer: 2,
+                explanation: 'The text states: "In July, it is hot, and we go to the beach."'
+            },
+            {
+                type: 'mcq',
+                text: 'Why does she like winter?',
+                audio: 'Why does she like winter?',
+                options: [
+                    'Because she eats ice cream',
+                    'Because she wears a jacket',
+                    'Because she plays football',
+                    'Because she drinks hot chocolate'
+                ],
+                correctAnswer: 3,
+                explanation: 'The text states: "I like winter because I drink hot chocolate."'
+            },
+            {
+                type: 'mcq',
+                text: 'We go to school _____ Monday.',
+                audio: 'We go to school on Monday.',
+                options: [
+                    'on',
+                    'in',
+                    'at',
+                    'by'
+                ],
+                correctAnswer: 0,
+                explanation: 'We use "on" with days of the week (Monday, Tuesday, etc.).'
+            },
+            {
+                type: 'mcq',
+                text: 'My birthday is _____ March.',
+                audio: 'My birthday is in March.',
+                options: [
+                    'on',
+                    'in',
+                    'at',
+                    'by'
+                ],
+                correctAnswer: 1,
+                explanation: 'We use "in" with months (March, April, etc.).'
+            },
+            {
+                type: 'mcq',
+                text: 'Flowers grow in _____.',
+                audio: 'Flowers grow in spring.',
+                options: [
+                    'summer',
+                    'autumn',
+                    'spring',
+                    'winter'
+                ],
+                correctAnswer: 2,
+                explanation: 'Spring is the season when flowers typically grow and bloom.'
+            },
+            {
+                type: 'mcq',
+                text: 'It is very hot in _____.',
+                audio: 'It is very hot in summer.',
+                options: [
+                    'summer',
+                    'spring',
+                    'winter',
+                    'autumn'
+                ],
+                correctAnswer: 0,
+                explanation: 'Summer is typically the hottest season of the year.'
+            },
+            {
+                type: 'mcq',
+                text: 'December is in _____.',
+                audio: 'December is in winter.',
+                options: [
+                    'spring',
+                    'summer',
+                    'autumn',
+                    'winter'
+                ],
+                correctAnswer: 3,
+                explanation: 'December is in winter (in the Northern Hemisphere).'
+            },
+            {
+                type: 'completion',
+                text: 'On Tuesday, Asmaa has _____.',
+                audio: 'On Tuesday, Asmaa has math lessons.',
+                correctAnswer: 'math lessons',
+                explanation: 'The text states: "On Tuesday, I have math lessons."'
+            },
+            {
+                type: 'completion',
+                text: 'On Friday, she goes to _____.',
+                audio: 'On Friday, she goes to the park.',
+                correctAnswer: 'the park',
+                explanation: 'The text states: "On Friday, I go to the park with my family."'
+            },
+            {
+                type: 'completion',
+                text: 'On Saturday, she _____ her lessons.',
+                audio: 'On Saturday, she reviews her lessons.',
+                correctAnswer: 'reviews',
+                explanation: 'The text states: "On Saturday, I review my lessons and prepare for the next week."'
+            },
+            {
+                type: 'completion',
+                text: 'In July, she goes to the _____.',
+                audio: 'In July, she goes to the beach.',
+                correctAnswer: 'beach',
+                explanation: 'The text states: "In July, it is hot, and we go to the beach."'
+            },
+            {
+                type: 'completion',
+                text: 'In winter, she drinks _____.',
+                audio: 'In winter, she drinks hot chocolate.',
+                correctAnswer: 'hot chocolate',
+                explanation: 'The text states: "I like winter because I drink hot chocolate."'
+            }
+        ];
+
+        // State variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let actionButton = null;
+
+        // DOM elements
+        const questionSection = document.getElementById('question-section');
+        const completionScreen = document.getElementById('completion-screen');
+        const questionContainer = document.getElementById('question-container');
+        const progressIndicator = document.getElementById('progress-indicator');
+        const homeBtn = document.getElementById('home-btn');
+        const articleAudioBtn = document.getElementById('article-audio-btn');
+
+        // Initialize the first question
+        displayQuestion();
+
+        // Event listeners
+        homeBtn.addEventListener('click', returnToHome);
+        articleAudioBtn.addEventListener('click', () => {
+            speakText(document.getElementById('english-article').textContent);
+        });
+
+        // Function to display current question
+        function displayQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Update progress indicator
+            progressIndicator.textContent = `Question ${currentQuestionIndex + 1}/20`;
+            
+            // Clear previous question content
+            questionContainer.innerHTML = '';
+            
+            // Add question text with audio button
+            const questionTextDiv = document.createElement('div');
+            questionTextDiv.className = 'question-text';
+            questionTextDiv.innerHTML = `
+                ${question.text}
+                <button class="question-audio-btn" onclick="speakText('${question.audio.replace(/'/g, "\\'").replace(/"/g, '\\"')}')">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            `;
+            questionContainer.appendChild(questionTextDiv);
+            
+            // Add answer options based on question type
+            if (question.type === 'mcq') {
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container';
+                
+                question.options.forEach((option, index) => {
+                    const optionLabel = document.createElement('label');
+                    optionLabel.className = 'option';
+                    
+                    optionLabel.innerHTML = `
+                        <input type="radio" name="answer" value="${index}">
+                        <span>${option}</span>
+                    `;
+                    
+                    optionsContainer.appendChild(optionLabel);
+                });
+                
+                questionContainer.appendChild(optionsContainer);
+            } else if (question.type === 'completion') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'completion-input';
+                input.placeholder = 'Type your answer here...';
+                input.id = 'completion-input';
+                questionContainer.appendChild(input);
+            }
+            
+            // Add submit button
+            const submitButton = document.createElement('button');
+            submitButton.className = 'submit-btn';
+            submitButton.id = 'action-btn';
+            submitButton.textContent = 'Submit Answer';
+            questionContainer.appendChild(submitButton);
+            
+            // Add feedback div
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+            feedbackDiv.id = 'feedback';
+            questionContainer.appendChild(feedbackDiv);
+            
+            // Add event listener to action button
+            actionButton = document.getElementById('action-btn');
+            actionButton.addEventListener('click', handleAction);
+            
+            // Reset state
+            answered = false;
+            feedback.style.display = 'none';
+            
+            // Add fade-in animation
+            questionContainer.classList.add('fade-in');
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                questionContainer.classList.remove('fade-in');
+            }, 500);
+        }
+
+        // Function to handle button actions (Submit or Next)
+        function handleAction() {
+            if (!answered) {
+                handleSubmit();
+            } else {
+                goToNextQuestion();
+            }
+        }
+
+        // Function to handle answer submission
+        function handleSubmit() {
+            const question = questions[currentQuestionIndex];
+            let userAnswer = null;
+            let isCorrect = false;
+            
+            if (question.type === 'mcq') {
+                const selectedOption = document.querySelector('input[name="answer"]:checked');
+                if (!selectedOption) {
+                    alert('Please select an answer.');
+                    return;
+                }
+                userAnswer = parseInt(selectedOption.value);
+                isCorrect = userAnswer === question.correctAnswer;
+                
+                // Highlight the selected answer
+                const allOptions = document.querySelectorAll('.option');
+                allOptions.forEach((opt, index) => {
+                    if (index === userAnswer) {
+                        if (isCorrect) {
+                            opt.classList.add('correct-answer');
+                        } else {
+                            opt.classList.add('incorrect-answer');
+                        }
+                    }
+                    // Always highlight the correct answer
+                    if (index === question.correctAnswer) {
+                        opt.classList.add('correct-answer');
+                    }
+                });
+            } else if (question.type === 'completion') {
+                const input = document.getElementById('completion-input');
+                if (!input.value.trim()) {
+                    alert('Please enter an answer.');
+                    return;
+                }
+                userAnswer = input.value.trim().toLowerCase();
+                isCorrect = userAnswer === question.correctAnswer.toLowerCase();
+                
+                // Show correct answer if user was wrong
+                if (!isCorrect) {
+                    const correctAnswerDisplay = document.createElement('div');
+                    correctAnswerDisplay.className = 'option correct-answer';
+                    correctAnswerDisplay.innerHTML = `<strong>Correct Answer:</strong> ${question.correctAnswer}`;
+                    document.querySelector('.options-container')?.appendChild(correctAnswerDisplay) || 
+                    questionContainer.insertBefore(correctAnswerDisplay, document.getElementById('action-btn'));
+                } else {
+                    const correctAnswerDisplay = document.createElement('div');
+                    correctAnswerDisplay.className = 'option correct-answer';
+                    correctAnswerDisplay.innerHTML = `<strong>Your Answer:</strong> ${userAnswer}`;
+                    document.querySelector('.options-container')?.appendChild(correctAnswerDisplay) || 
+                    questionContainer.insertBefore(correctAnswerDisplay, document.getElementById('action-btn'));
+                }
+            }
+            
+            // Display feedback
+            const feedback = document.getElementById('feedback');
+            feedback.style.display = 'block';
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `Correct! ${question.explanation}`;
+                score++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                if (question.type === 'mcq') {
+                    const correctOption = question.options[question.correctAnswer];
+                    feedback.textContent = `Incorrect. The correct answer is: ${correctOption}. ${question.explanation}`;
+                } else {
+                    feedback.textContent = `Incorrect. The correct answer is: "${question.correctAnswer}". ${question.explanation}`;
+                }
+            }
+            
+            // Change button to Next
+            actionButton.textContent = 'Next Question';
+            answered = true;
+        }
+
+        // Function to go to next question
+        function goToNextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                displayQuestion();
+            } else {
+                // Show completion screen
+                questionSection.style.display = 'none';
+                completionScreen.style.display = 'block';
+                document.getElementById('final-score').textContent = `You got ${score}/20 correct!`;
+            }
+        }
+
+        // Function to return to home
+        function returnToHome() {
+            // In a real application, this would redirect to the home page
+            alert('Redirecting to Home Page...');
+            // window.location.href = '/home';
+            
+            // For demo purposes, reset the quiz
+            resetQuiz();
+        }
+
+        // Function to reset the quiz
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            questionSection.style.display = 'block';
+            completionScreen.style.display = 'none';
+            displayQuestion();
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                
+                // Speak
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Text-to-speech is not supported in your browser.');
+            }
+        }
+    </script>
+</body>
+</html>
